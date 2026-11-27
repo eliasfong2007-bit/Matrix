@@ -22,15 +22,6 @@ public interface MatrixKernel extends Standard<Matrix> {
     int numberOfColumns();
 
     /**
-     * Returns a 1 x this.numberOfColumns matrix representing the row at
-     * specified index j.
-     *
-     * @param i
-     * @return Matrix as described above.
-     */
-    Matrix row(int i);
-
-    /**
      * Returns a this.numberOfRows x 1 matrix representing the row at specified
      * index j.
      *
@@ -42,24 +33,11 @@ public interface MatrixKernel extends Standard<Matrix> {
     Matrix column(int j);
 
     /**
-     * Creates a new row of 0.0's for this after its final row.
-     */
-    void createRow();
-
-    /**
      * Creates a new row of 0.0's for this at a specified index i.
      *
      * @param i
      */
     void createRow(int i);
-
-    /**
-     * Removes the last row of this and returns it as a 1x this.numberOfColumns
-     * Matrix.
-     *
-     * @return Matrix as described above.
-     */
-    Matrix removeRow();
 
     /**
      * Removes the row at specified index i from this and returns it as a 1 x
@@ -71,24 +49,11 @@ public interface MatrixKernel extends Standard<Matrix> {
     Matrix removeRow(int i);
 
     /**
-     * Creates a new column at the this.numberOfColumns + 1 index.
-     */
-    void createColumn();
-
-    /**
      * Creates a new column at the specified index j.
      *
      * @param j
      */
     void createColumn(int j);
-
-    /**
-     * Removes the final column of this and returns it as a 1 x
-     * this.numberOfRows Matrix.
-     *
-     * @return Matrix as described above.
-     */
-    Matrix removeColumn();
 
     /**
      * Removes the column at specified index j and returns it as a 1 x

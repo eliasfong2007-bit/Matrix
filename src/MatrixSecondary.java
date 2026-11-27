@@ -60,6 +60,63 @@ public abstract class MatrixSecondary implements Matrix {
     }
 
     /**
+     * Returns a 1 x this.numberOfColumns matrix representing the row at
+     * specified index i.
+     *
+     * @param i
+     * @return Matrix as described above.
+     */
+    @Override
+    public Matrix row(int i) {
+        Matrix result = this.newInstance();
+        while (result.numberOfColumns() < this.numberOfColumns()) {
+            result.appendColumn();
+        }
+        for (int k = 1; k <= this.numberOfColumns(); k++) {
+            result.setEntry(1, k, this.entry(i, k));
+        }
+        return result;
+    }
+
+    /**
+     * Creates a new row of 0.0's for this after its final row.
+     */
+    @Override
+    public void appendRow() {
+        this.createRow(this.numberOfRows());
+    }
+
+    /**
+     * Creates a new row of 0.0's for this after its final row.
+     */
+    @Override
+    public void appendColumn() {
+        this.createColumn(this.numberOfColumns());
+    }
+
+    /**
+     * Removes the final column of this and returns it as a 1 x
+     * this.numberOfRows Matrix.
+     *
+     * @return Matrix as described above.
+     */
+    @Override
+    public Matrix removeLastRow() {
+        return this.removeRow(this.numberOfRows());
+    }
+
+    /**
+     * Removes the final column of this and returns it as a 1 x
+     * this.numberOfRows Matrix.
+     *
+     * @return Matrix as described above.
+     */
+    @Override
+    public Matrix removeLastColumn() {
+        return this.removeColumn(this.numberOfColumns());
+    }
+
+    /**
      * Swaps two rows in this.
      *
      * @param row1
@@ -181,10 +238,10 @@ public abstract class MatrixSecondary implements Matrix {
         Matrix result = this.newInstance();
         // Build an empty (zero-filled) result of the right size
         while (result.numberOfRows() < this.numberOfRows()) {
-            result.createRow();
+            result.appendRow();
         }
         while (result.numberOfColumns() < m.numberOfColumns()) {
-            result.createColumn();
+            result.appendColumn();
         }
         // Find value of each entry by calculated corresponding dot products
         for (int i = 1; i <= result.numberOfRows(); i++) {

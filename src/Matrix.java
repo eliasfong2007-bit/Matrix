@@ -2,23 +2,6 @@
  * Matrix Interface with enhanced secondary methods.
  */
 public interface Matrix extends MatrixKernel {
-    int numberOfRows = 0;
-
-    /**
-     * Returns the number of rows in this.
-     *
-     * @return Number of rows this has.
-     */
-    @Override
-    int numberOfRows();
-
-    /**
-     * Returns the number of columns in this.
-     *
-     * @return Number of columns this has.
-     */
-    @Override
-    int numberOfColumns();
 
     /**
      * Returns a 1 x this.numberOfColumns matrix representing the row at
@@ -27,65 +10,17 @@ public interface Matrix extends MatrixKernel {
      * @param i
      * @return Matrix as described above.
      */
-    @Override
     Matrix row(int i);
-
-    /**
-     * Returns a this.numberOfRows x 1 matrix representing the row at specified
-     * index j.
-     *
-     * @param j
-     * @return Matrix as described above
-     */
-    @Override
-    Matrix column(int j);
 
     /**
      * Creates a new row of 0.0's for this after its final row.
      */
-    @Override
-    void createRow();
+    void appendRow();
 
     /**
-     * Creates a new row of 0.0's for this at a specified index i.
-     *
-     * @param i
+     * Creates a new row of 0.0's for this after its final row.
      */
-    @Override
-    void createRow(int i);
-
-    /**
-     * Removes the last row of this and returns it as a 1 x this.numberOfColumns
-     * Matrix.
-     *
-     * @return Matrix as described above.
-     */
-    @Override
-    Matrix removeRow();
-
-    /**
-     * Removes the row at specified index i from this and returns it as a 1 x
-     * this.numberOfColumns Matrix.
-     *
-     * @param i
-     * @return Matrix as described above.
-     */
-    @Override
-    Matrix removeRow(int i);
-
-    /**
-     * Creates a new column at the this.numberOfColumns + 1 index.
-     */
-    @Override
-    void createColumn();
-
-    /**
-     * Creates a new column at the specified index j.
-     *
-     * @param j
-     */
-    @Override
-    void createColumn(int j);
+    void appendColumn();
 
     /**
      * Removes the final column of this and returns it as a 1 x
@@ -93,38 +28,15 @@ public interface Matrix extends MatrixKernel {
      *
      * @return Matrix as described above.
      */
-    @Override
-    Matrix removeColumn();
+    Matrix removeLastColumn();
 
     /**
-     * Removes the column at specified index j and returns it as a 1 x
+     * Removes the final column of this and returns it as a 1 x
      * this.numberOfRows Matrix.
      *
-     * @param j
      * @return Matrix as described above.
      */
-    @Override
-    Matrix removeColumn(int j);
-
-    /**
-     * Returns the value of an entry of this at coordinates i, j.
-     *
-     * @param j
-     * @param i
-     * @return Returns value as described above.
-     */
-    @Override
-    double entry(int i, int j);
-
-    /**
-     * Changes the value of an entry of this at coordinates i, j.
-     *
-     * @param i
-     * @param j
-     * @param value
-     */
-    @Override
-    void setEntry(int i, int j, double value);
+    Matrix removeLastRow();
 
     /**
      * Swaps two rows in this.

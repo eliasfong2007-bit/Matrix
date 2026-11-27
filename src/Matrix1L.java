@@ -156,25 +156,6 @@ public class Matrix1L extends MatrixSecondary {
     }
 
     /**
-     * Creates a new row of 0.0's for this after its final row.
-     */
-    @Override
-    public void createRow() {
-        if (this.numberOfRows > 0) {
-            Sequence<Double> row = this.matrix.entry(0).newInstance();
-            for (int k = 0; k < this.matrix.entry(0).length(); k++) {
-                row.add(k, 0.0);
-            }
-            this.matrix.add(this.matrix.length(), row);
-        } else {
-            this.matrix.add(0, new Sequence1L<Double>());
-            this.matrix.entry(0).add(0, 0.0);
-            this.numberOfColumns++;
-        }
-        this.numberOfRows++;
-    }
-
-    /**
      * Creates a new row of 0.0's for this at a specified index i.
      *
      * @param i
@@ -194,23 +175,6 @@ public class Matrix1L extends MatrixSecondary {
             this.numberOfColumns++;
         }
         this.numberOfRows++;
-    }
-
-    /**
-     * Removes the last row of this and returns it as a 1x this.numberOfColumns
-     * Matrix.
-     *
-     * @return Matrix as described above.
-     */
-    @Override
-    public Matrix removeRow() {
-        Matrix1L result = new Matrix1L();
-        result.matrix.add(0, this.matrix.remove(this.numberOfRows - 1));
-        this.numberOfRows--;
-        if (this.numberOfColumns == 1) {
-            this.numberOfColumns--;
-        }
-        return result;
     }
 
     /**
@@ -236,7 +200,7 @@ public class Matrix1L extends MatrixSecondary {
      * Creates a new column at the this.numberOfColumns + 1 index.
      */
     @Override
-    public void createColumn() {
+    public void appendColumn() {
         if (this.numberOfRows > 0) {
             for (int i = 0; i < this.numberOfRows; i++) {
                 this.matrix.entry(i).add(this.matrix.entry(i).length(), 0.0);
@@ -264,27 +228,6 @@ public class Matrix1L extends MatrixSecondary {
             this.matrix.entry(0).add(0, 0.0);
             this.numberOfRows++;
         }
-    }
-
-    /**
-     * Removes the final column of this and returns it as a 1 x
-     * this.numberOfRows Matrix.
-     *
-     * @return Matrix as described above.
-     */
-    @Override
-    public Matrix removeColumn() {
-        Matrix1L result = new Matrix1L();
-        while (result.numberOfRows < this.numberOfRows) {
-            result.matrix.add(0, new Sequence1L<Double>());
-            result.numberOfRows++;
-        }
-        result.numberOfColumns = 1;
-        for (int i = 0; i < this.numberOfRows; i++) {
-            result.matrix.entry(i).add(0, this.matrix.entry(i)
-                    .remove(this.matrix.entry(i).length() - 1));
-        }
-        return result;
     }
 
     /**
