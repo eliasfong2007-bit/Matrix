@@ -54,7 +54,7 @@ public abstract class MatrixSecondary implements Matrix {
      * @param out
      */
     public void prettyPrint(SimpleWriter out) {
-        for (int i = 0; i < this.numberOfRows(); i++) {
+        for (int i = 1; i <= this.numberOfRows(); i++) {
             out.println(this.row(i).toString());
         }
     }

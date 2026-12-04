@@ -76,18 +76,32 @@ a few sentences per question would be ideal.
 > complete the portfolio project, how much better (or worse) do you think you
 > understand software development and why?
 
-<!-- TODO: discuss -->
+I think that working with git in a context where I had to make a pull request
+gave me my first crucial exposure to using these tools in this way. Where I fear
+this project may not align with real world software development is that packages
+are tied specifically to the OSU api, and code must be written to a OSU style
+standard unrealistic to the real world. That said, this high standard teaches
+individuals like me where we can break conventions and also why they exist.
 
 > Also, did the portfolio project surface any gaps in your own knowledge of
 > software development. If so, what are those gaps and how did you address them?
 
-<!-- TODO: discuss -->
+A major gap I found was a lack of understanding about how "the discipline"
+works; words like "extend", "inherit", "implement", etc. were all jumbled
+together in my mind. Having to create boilerplate from hand, rather than use
+premade code already made by Bucci, built a deeper understanding of the discipline.
+Feedback on how to organize interfaces made me understand how to build this
+project.
 
 > Finally, as a part of completing the portfolio project, to what extent has
 > your perspective of software development changed, if at all? In other words,
 > is software development something you still enjoy? If not, why not?
 
-<!-- TODO: discuss -->
+I think my perspective on software development has changed. Previously,
+assignments felt like puzzles to solve, which I liked (puzzles are fun!),
+but making this project felt more creative. I'm thinking of the term I hear
+people use about having a result from a project: "artifact". There really is a
+great deal of style involved in this.
 
 > One of the challenges of completing the portfolio project is picking up a lot
 > of skills on your own. Some of these skills are, of course, software skills.
@@ -95,25 +109,49 @@ a few sentences per question would be ideal.
 > this process. Therefore, the first question is what skills did you pick up
 > through this process?
 
-<!-- TODO: discuss -->
+I think this project grew a better sense of how java hierarchies can be
+structured. I think skills I got to get more in touch with that I didn't
+get to build in the typical software sequence was building an understanding of
+scope; in class, a projects scope was always defined for the professor, but
+never by me. Having to manage time while making practical decisions built these
+skills for when I have to make decisions for projects in real life, both with
+software and with other tasks in life.
 
 > The follow-up question is: could you rephrase these skills you picked up
 > as bullet points that you could put on a resume? Try it below.
 
-<!-- TODO: discuss -->
+1. Developing domain understanding in java hierarchies following OSU design
+paradigms
+2. Made practical decisions involving project design scope, and goal orientation
+in an interactive learner-mentor environment.
 
 > Next, how has working on this project affected your career trajectory?
 > In other words, do you now hate the topic you picked? Or, are you even more
 > interested in it? Both outcomes are valuable to your personal development.
 
-<!-- TODO: discuss -->
+To be honest, I fear that this project will not significantly effect my career
+trajectory; in today's market finding a role takes significant project
+experience and networking. What i think it did do for me is build more confidence
+that I CAN do bigger projects. It expanded my comfort zone and I think thats
+what I needed to learn to build something more complicated on my own. I don't
+hate to topic I picked, nor love it very deeply either. I selected it because I
+wanted to further my understanding of linear algebra, which I'll be taking next
+semester. Working on applications of a matrix component can help me prepare and
+understand these processes for next semester and make life easier then.
 
 > Finally, consider the skills you've picked up and your current career
 > trajectory. What are some things you could do to continue on your
 > career trajectory? Also, who are some mentors you could contact to help
 > you stay on your path?
 
-<!-- TODO: discuss -->
+I think that the skills I've picked up thus far that are the most unique have to
+be sales experience, and comfort with my public speaking. These two things I
+believe are key differentiators socially. I think some mentors I can contact are
+people I've come know through my family, religious community, and schooling
+(including you of course professor Grifski). This could be my Uncle whose worked
+in Sherwin Williams IT for 20 yrs, or my former youth group leader who worked at
+NASA before switching roles. Who knows who I'll meet, but I pray that I'll be
+taken where I need to be.
 
 ## Assignment Advice
 
