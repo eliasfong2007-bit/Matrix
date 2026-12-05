@@ -1,7 +1,38 @@
+import components.simplewriter.SimpleWriter;
+
 /**
  * Matrix Interface with enhanced secondary methods.
  */
 public interface Matrix extends MatrixKernel {
+
+    /**
+     * Returns a string representation of this.
+     *
+     * @see java.lang.Object#toString()
+     * @return String representation of this.
+     */
+    @Override
+    String toString();
+
+    /**
+     * Evaluate whether two matrices are equivalent.
+     *
+     * @param o
+     *            object this is compared to.
+     *
+     * @return Whether or not two matrices are equal.
+     */
+    @Override
+    boolean equals(Object o);
+
+    /**
+     * Pretty prints this.
+     *
+     * @param out
+     */
+    void prettyPrint(SimpleWriter out);
+
+    // TODO - add hashcode to this interface.
 
     /**
      * Returns a 1 x this.numberOfColumns matrix representing the row at

@@ -31,7 +31,8 @@ public abstract class MatrixSecondary implements Matrix {
      *
      * @return Whether or not two matrices are equal.
      */
-    public boolean equals(Matrix m) {
+    @Override
+    public boolean equals(Object o) {
         boolean result = true;
         if (this.numberOfRows() != m.numberOfRows()
                 || this.numberOfColumns() != m.numberOfColumns()) {
@@ -48,11 +49,17 @@ public abstract class MatrixSecondary implements Matrix {
         return result;
     }
 
+    @Override
+    public int hashCode() {
+        // TODO - implement this method
+    }
+
     /**
      * Pretty prints this.
      *
      * @param out
      */
+    @Override
     public void prettyPrint(SimpleWriter out) {
         for (int i = 1; i <= this.numberOfRows(); i++) {
             out.println(this.row(i).toString());

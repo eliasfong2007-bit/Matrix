@@ -228,6 +228,7 @@ public class Matrix1L extends MatrixSecondary {
             this.matrix.entry(0).add(0, 0.0);
             this.numberOfRows++;
         }
+        this.numberOfColumns++;
     }
 
     /**
@@ -260,7 +261,7 @@ public class Matrix1L extends MatrixSecondary {
      */
     @Override
     public double entry(int i, int j) {
-        return this.matrix.entry(i).entry(j);
+        return this.matrix.entry(i - 1).entry(j - 1);
     }
 
     /**
@@ -272,7 +273,7 @@ public class Matrix1L extends MatrixSecondary {
      */
     @Override
     public void setEntry(int i, int j, double value) {
-        this.matrix.entry(i).replaceEntry(j, value);
+        this.matrix.entry(i - 1).replaceEntry(j - 1, value);
     }
 
 }
