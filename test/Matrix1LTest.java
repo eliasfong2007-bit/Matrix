@@ -53,6 +53,7 @@ public class Matrix1LTest {
         Matrix testMatrix = constructorFromArgs("1", "2", "3", "NEW_ROW", "4",
                 "5", "6", "NEW_ROW", "7", "8", "9");
         out.print(testMatrix.toString());
+        out.close();
     }
 
 }
