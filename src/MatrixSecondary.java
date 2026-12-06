@@ -128,7 +128,7 @@ public abstract class MatrixSecondary implements Matrix {
      */
     @Override
     public void appendRow() {
-        this.createRow(this.numberOfRows());
+        this.createRow(this.numberOfRows() + 1);
     }
 
     /**
@@ -139,7 +139,7 @@ public abstract class MatrixSecondary implements Matrix {
      */
     @Override
     public void appendColumn() {
-        this.createColumn(this.numberOfColumns());
+        this.createColumn(this.numberOfColumns() + 1);
     }
 
     /**

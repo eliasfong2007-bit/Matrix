@@ -1,5 +1,5 @@
 
-// TOOD - Write shit up top, including convention and correspondence.
+// TODO - Write shit up top, including convention and correspondence.
 
 import components.sequence.Sequence;
 import components.sequence.Sequence1L;
