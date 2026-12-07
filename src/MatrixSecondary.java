@@ -54,7 +54,7 @@ public abstract class MatrixSecondary implements Matrix {
         }
 
         for (int i = 1; i <= this.numberOfRows(); i++) {
-            for (int j = 1; j <= this.numberOfColumns(); i++) {
+            for (int j = 1; j <= this.numberOfColumns(); j++) {
                 if (!(this.entry(i, j) == m.entry(i, j))) {
                     return false;
                 }
