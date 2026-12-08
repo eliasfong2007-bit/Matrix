@@ -66,8 +66,6 @@ public class Matrix1LTest {
         return result;
     }
 
-    // TODO - Test methods inherrited from standard.
-
     /**
      * Tests if newInstance returns a Matrix1L when called on Matrix1L.
      */

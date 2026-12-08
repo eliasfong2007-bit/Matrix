@@ -74,15 +74,7 @@ public abstract class MatrixSecondary implements Matrix {
      */
     @Override
     public int hashCode() {
-        assert !(this == null) : "Violation of: this is not null";
-        final int seventeen = 17; // <- I don't like IDE being mad.
-        int sum = 0;
-        for (int i = 1; i <= this.numberOfRows(); i++) {
-            for (int j = 1; j <= this.numberOfColumns(); j++) {
-                sum += this.entry(i, j);
-            }
-        }
-        return (seventeen * sum);
+        return this.toString().hashCode();
     }
 
     /**
