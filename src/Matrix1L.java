@@ -1,5 +1,5 @@
 
-// TOOD - Write shit up top, including convention and correspondence.
+// TODO - Write shit up top, including convention and correspondence.
 
 import components.sequence.Sequence;
 import components.sequence.Sequence1L;
@@ -59,8 +59,13 @@ public class Matrix1L extends MatrixSecondary {
      * @see components.standard.Standard#newInstance()
      */
     @Override
-    public Matrix newInstance() {
-        return new Matrix1L();
+    public final Matrix newInstance() {
+        try {
+            return this.getClass().getConstructor().newInstance();
+        } catch (ReflectiveOperationException e) {
+            throw new AssertionError(
+                    "Cannot construct object of type " + this.getClass());
+        }
     }
 
     /**
@@ -93,9 +98,11 @@ public class Matrix1L extends MatrixSecondary {
      */
 
     /**
-     * Returns the number of rows this has.
+     * Returns the number of rows in this.
      *
-     * @return the number of rows this has.
+     * @return Number of rows this has.
+     * @requires this is not null
+     * @ensures the number of rows of this is returned.
      */
     @Override
     public int numberOfRows() {
@@ -103,9 +110,12 @@ public class Matrix1L extends MatrixSecondary {
     }
 
     /**
-     * Returns the number of columns this has.
+     * Returns the number of columns in this.
      *
-     * @return The number of columns this has.
+     * @return Number of columns this has.
+     * @requires this is not null
+     * @ensures an integer representing the number of columns of this is
+     *          returned
      */
     @Override
     public int numberOfColumns() {
@@ -113,33 +123,16 @@ public class Matrix1L extends MatrixSecondary {
     }
 
     /**
-     * Returns a particular row for a matrix at index i.
-     *
-     * @param i
-     *            index of row.
-     * @requires i <= this.numberOfRows()
-     * @return A sequence of doubles representing a particular row.
-     */
-    @Override
-    public Matrix row(int i) {
-        assert 1 <= i && i <= this.numberOfRows : "Invalid index input";
-        Sequence<Double> original = this.matrix.entry(i - 1);
-        Sequence<Double> rowCopy = new Sequence1L<Double>();
-        for (int k = 0; k < original.length(); k++) {
-            rowCopy.add(k, original.entry(k));
-        }
-        Matrix1L result = new Matrix1L();
-        result.matrix.add(0, rowCopy);
-        result.numberOfRows = 1;
-        result.numberOfColumns = this.numberOfColumns;
-        return result;
-    }
-
-    /**
      * Returns a this.numberOfRows x 1 matrix representing the row at specified
      * index j.
      *
+     * @param j
+     *            Index for column to be returned.
+     *
      * @return Matrix as described above.
+     * @requires this is not null; j in a valid column index of this.
+     * @ensures a this.numberOfRows x 1 matrix is returned containing the values
+     *          of the columns specified by the index j.
      */
     @Override
     public Matrix column(int j) {
@@ -147,37 +140,21 @@ public class Matrix1L extends MatrixSecondary {
         result.numberOfColumns = 1;
         while (result.numberOfRows < this.numberOfRows) {
             result.matrix.add(0, new Sequence1L<Double>());
-            result.numberOfRows += 1;
+            result.numberOfRows++;
         }
-        for (int i = 0; i < this.numberOfRows; i++) {
-            result.matrix.entry(i).add(0, this.matrix.entry(i).entry(j));
+        for (int i = 1; i <= this.numberOfRows; i++) {
+            result.matrix.entry(i - 1).add(0,
+                    this.matrix.entry(i - 1).entry(j - 1));
         }
         return result;
-    }
-
-    /**
-     * Creates a new row of 0.0's for this after its final row.
-     */
-    @Override
-    public void createRow() {
-        if (this.numberOfRows > 0) {
-            Sequence<Double> row = this.matrix.entry(0).newInstance();
-            for (int k = 0; k < this.matrix.entry(0).length(); k++) {
-                row.add(k, 0.0);
-            }
-            this.matrix.add(this.matrix.length(), row);
-        } else {
-            this.matrix.add(0, new Sequence1L<Double>());
-            this.matrix.entry(0).add(0, 0.0);
-            this.numberOfColumns++;
-        }
-        this.numberOfRows++;
     }
 
     /**
      * Creates a new row of 0.0's for this at a specified index i.
      *
      * @param i
+     * @requires 1 <= i && i <= this.numberOfRows + 1; this is not null
+     * @ensures a new row of 0.0's is inserted at the specified index i.
      */
     @Override
     public void createRow(int i) {
@@ -197,61 +174,35 @@ public class Matrix1L extends MatrixSecondary {
     }
 
     /**
-     * Removes the last row of this and returns it as a 1x this.numberOfColumns
-     * Matrix.
-     *
-     * @return Matrix as described above.
-     */
-    @Override
-    public Matrix removeRow() {
-        Matrix1L result = new Matrix1L();
-        result.matrix.add(0, this.matrix.remove(this.numberOfRows - 1));
-        this.numberOfRows--;
-        if (this.numberOfColumns == 1) {
-            this.numberOfColumns--;
-        }
-        return result;
-    }
-
-    /**
      * Removes the row at specified index i from this and returns it as a 1 x
      * this.numberOfColumns Matrix.
      *
      * @param i
      * @return Matrix as described above.
+     * @requires i is a valid index of this; this is not null.
+     * @ensures a matrix of 1 x this.numberOfColumns dimension corresponding to
+     *          to entries of row at index i is returned.
      */
     @Override
     public Matrix removeRow(int i) {
         Matrix1L result = new Matrix1L();
+        result.numberOfRows = 1;
+        result.numberOfColumns = this.numberOfColumns;
         Sequence<Double> removedRow = this.matrix.remove(i - 1);
         result.matrix.add(0, removedRow);
         this.numberOfRows--;
-        if (this.numberOfColumns == 1) {
-            this.numberOfColumns--;
+        if (this.numberOfRows == 0) {
+            this.numberOfColumns = 0;
         }
         return result;
-    }
-
-    /**
-     * Creates a new column at the this.numberOfColumns + 1 index.
-     */
-    @Override
-    public void createColumn() {
-        if (this.numberOfRows > 0) {
-            for (int i = 0; i < this.numberOfRows; i++) {
-                this.matrix.entry(i).add(this.matrix.entry(i).length(), 0.0);
-            }
-        } else {
-            this.matrix.add(0, new Sequence1L<Double>());
-            this.matrix.entry(0).add(0, 0.0);
-            this.numberOfRows++;
-        }
     }
 
     /**
      * Creates a new column at the specified index j.
      *
      * @param j
+     * @requires 1 <= j && j <= this.numberOfColumns + 1; this is not null.
+     * @ensures a column of 0.0's is placed at index j of this.
      */
     @Override
     public void createColumn(int j) {
@@ -264,27 +215,7 @@ public class Matrix1L extends MatrixSecondary {
             this.matrix.entry(0).add(0, 0.0);
             this.numberOfRows++;
         }
-    }
-
-    /**
-     * Removes the final column of this and returns it as a 1 x
-     * this.numberOfRows Matrix.
-     *
-     * @return Matrix as described above.
-     */
-    @Override
-    public Matrix removeColumn() {
-        Matrix1L result = new Matrix1L();
-        while (result.numberOfRows < this.numberOfRows) {
-            result.matrix.add(0, new Sequence1L<Double>());
-            result.numberOfRows++;
-        }
-        result.numberOfColumns = 1;
-        for (int i = 0; i < this.numberOfRows; i++) {
-            result.matrix.entry(i).add(0, this.matrix.entry(i)
-                    .remove(this.matrix.entry(i).length() - 1));
-        }
-        return result;
+        this.numberOfColumns++;
     }
 
     /**
@@ -293,6 +224,9 @@ public class Matrix1L extends MatrixSecondary {
      *
      * @param j
      * @return Matrix as described above.
+     * @requires j is a valid index of this; this != null
+     * @ensures the column specified by index j is removed and returned with the
+     *          exact same dimensions.
      */
     @Override
     public Matrix removeColumn(int j) {
@@ -302,8 +236,13 @@ public class Matrix1L extends MatrixSecondary {
             result.numberOfRows++;
         }
         result.numberOfColumns = 1;
-        for (int i = 0; i < this.numberOfRows; i++) {
-            result.matrix.entry(i).add(0, this.matrix.entry(i).remove(j - 1));
+        for (int i = 1; i <= this.numberOfRows; i++) {
+            result.matrix.entry(i - 1).add(0,
+                    this.matrix.entry(i - 1).remove(j - 1));
+        }
+        this.numberOfColumns--;
+        if (this.numberOfColumns == 0) {
+            this.numberOfRows = 0;
         }
         return result;
     }
@@ -314,10 +253,12 @@ public class Matrix1L extends MatrixSecondary {
      * @param i
      * @param j
      * @return Returns value as described above.
+     * @requires i and j are both valid index inputs for this; this != null
+     * @ensures the entry at index i, j is returned
      */
     @Override
     public double entry(int i, int j) {
-        return this.matrix.entry(i).entry(j);
+        return this.matrix.entry(i - 1).entry(j - 1);
     }
 
     /**
@@ -329,7 +270,7 @@ public class Matrix1L extends MatrixSecondary {
      */
     @Override
     public void setEntry(int i, int j, double value) {
-        this.matrix.entry(i).replaceEntry(j, value);
+        this.matrix.entry(i - 1).replaceEntry(j - 1, value);
     }
 
 }

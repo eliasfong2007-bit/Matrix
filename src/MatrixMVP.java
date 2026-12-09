@@ -63,34 +63,13 @@ public class MatrixMVP {
      * @param source
      * @clears source
      */
-    public final void transferFrom(Matrix source) {
+    public final void transferFrom(MatrixMVP source) {
         assert source != null : "Violation of: source is not null";
         assert source != this : "Violation of: source is not this";
         this.matrix = source.matrix;
         this.numberOfRows = source.numberOfRows;
         this.numberOfColumns = source.numberOfColumns;
         source.createNewRep();
-    }
-
-    /**
-     * Copies the representation from source into this.
-     *
-     * @param source
-     */
-    public final void copyFrom(Matrix source) {
-        assert source != null : "Violation of: source is not null";
-        assert source != this : "Violation of: source is not this";
-        this.matrix = new Sequence1L<Sequence<Double>>();
-        for (int i = 0; i < source.matrix.length(); i++) {
-            Sequence<Double> newRow = new Sequence1L<Double>();
-            Sequence<Double> sourceRow = source.matrix.entry(i);
-            for (int j = 0; j < sourceRow.length(); j++) {
-                newRow.add(j, sourceRow.entry(j));
-            }
-            this.matrix.add(i, newRow);
-        }
-        this.numberOfRows = source.numberOfRows;
-        this.numberOfColumns = source.numberOfColumns;
     }
 
     /*
@@ -347,7 +326,7 @@ public class MatrixMVP {
      * @param out
      * @param m
      */
-    public static void prettyPrint(SimpleWriter out, Matrix m) {
+    public static void prettyPrint(SimpleWriter out, MatrixMVP m) {
         for (int k = 1; k < m.matrix.length() + 1; k++) {
             out.println(m.row(k));
         }
@@ -361,7 +340,7 @@ public class MatrixMVP {
     public static void main(String[] args) {
         SimpleReader in = new SimpleReader1L();
         SimpleWriter out = new SimpleWriter1L();
-        Matrix matrix = new Matrix();
+        MatrixMVP matrix = new MatrixMVP();
         out.println(
                 "Hello user, here is a showcase of the MVP for the Matrix component."
                         + " Please input the number of the method you wish to use.");
@@ -399,7 +378,7 @@ public class MatrixMVP {
      * @param out
      * @return Whether or not the code should continue executing
      */
-    private static boolean processInput(String input, Matrix m,
+    private static boolean processInput(String input, MatrixMVP m,
             SimpleWriter out, SimpleReader in) {
         boolean programContinues = true;
         switch (input) {
