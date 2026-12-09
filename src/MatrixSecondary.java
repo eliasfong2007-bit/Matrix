@@ -212,6 +212,26 @@ public abstract class MatrixSecondary implements Matrix {
         }
     }
 
+    //TODO - implement test for this method
+
+    /**
+     * Adds a row to another that is not within the matrix.
+     *
+     * @param rowToAddTo
+     *            row being added to
+     * @param row
+     *            row being added
+     * @requires row is of size 1 x this.numberOfColumns
+     * @ensures row is added to the row specified by rowToAddTo.
+     */
+    @Override
+    public void addRows(int rowToAddTo, Matrix row) {
+        for (int k = 1; k <= this.numberOfColumns(); k++) {
+            this.setEntry(rowToAddTo, k,
+                    this.entry(rowToAddTo, k) + row.entry(1, k));
+        }
+    }
+
     /**
      *
      * Subtracts one row (rowToSubtract) from another (rowToSubtractFrom).
@@ -272,8 +292,8 @@ public abstract class MatrixSecondary implements Matrix {
                 .numberOfRows() : "Violation of: this and m have the same dimensions";
         assert this.numberOfColumns() == m
                 .numberOfColumns() : "Violation of: this and m have the same dimensions";
-        for (int i = 0; i < this.numberOfRows(); i++) {
-            for (int j = 0; j < this.numberOfColumns(); j++) {
+        for (int i = 1; i <= this.numberOfRows(); i++) {
+            for (int j = 1; j <= this.numberOfColumns(); j++) {
                 this.setEntry(i, j, this.entry(i, j) + m.entry(i, j));
             }
         }
@@ -285,16 +305,16 @@ public abstract class MatrixSecondary implements Matrix {
      * @param m
      *            Matrix to be multiplied.
      * @return The product of multiplying this by m.
-     * @requires this.numberOfRows == this.numberOfColumns
+     * @requires this.numberOfRows == m.numberOfColumns
      * @ensures a new matrix is returns that is the product of this and m,
      *          following conventions of linear algebra.
      */
     @Override
     public Matrix multiply(Matrix m) {
         assert this != null : "Violation of: this is not null";
-        assert this.numberOfRows() == this
+        assert this.numberOfRows() == m
                 .numberOfColumns() : "Violation of this.numberOfRows()"
-                        + " == this.numberOfColumns()";
+                        + " == m.numberOfColumns()";
         // Create empty return matrix
         Matrix result = this.newInstance();
         // Build an empty (zero-filled) result of the right size
@@ -308,7 +328,7 @@ public abstract class MatrixSecondary implements Matrix {
         for (int i = 1; i <= result.numberOfRows(); i++) {
             for (int j = 1; j <= result.numberOfColumns(); j++) {
                 result.setEntry(i, j,
-                        this.dotProduct(this.row(i), this.column(j)));
+                        this.dotProduct(this.row(i), m.column(j)));
             }
         }
         return result;
@@ -325,7 +345,7 @@ public abstract class MatrixSecondary implements Matrix {
     private double dotProduct(Matrix row, Matrix column) {
         double result = 0;
         for (int k = 1; k <= row.numberOfColumns(); k++) {
-            result += (row.entry(1, k) * row.entry(k, 1));
+            result += (row.entry(1, k) * column.entry(k, 1));
         }
         return result;
     }

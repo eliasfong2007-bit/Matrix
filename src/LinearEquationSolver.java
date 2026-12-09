@@ -13,7 +13,7 @@ public final class LinearEquationSolver {
      * Constant used to deal with slight inaccuracy when dealing with floating
      * points.
      */
-    private static final double EPSILON = 1e-17;
+    private static final double EPSILON = 1e-9;
 
     /**
      * Private constructor to prevent instantiation, and make my IDE shut up.
@@ -69,7 +69,59 @@ public final class LinearEquationSolver {
      *          form.
      */
     private static void rref(Matrix system, int numOfVariables) {
-        // TODO - implement this method.
+        int pivotRow = 1; // tracker for current row.
+        // Go down columns of augmented matrix, pivoting if needed.
+        for (int currentColumn = 1; currentColumn <= numOfVariables
+                && pivotRow <= numOfVariables; currentColumn++) {
+
+            int bestRow = -1; // Initialize our best row to swap. -1 indicates not found.
+            double bestMagnitude = EPSILON;
+
+            // for each column go and do comparison to see if pivoting possible.
+            for (int row = currentColumn; row <= numOfVariables; row++) {
+                if (system.entry(row, currentColumn) > system.entry(bestRow,
+                        currentColumn)) {
+                    double magnitude = Math
+                            .abs(system.entry(row, currentColumn));
+                    if (magnitude > bestMagnitude) {
+                        bestRow = row;
+                        bestMagnitude = magnitude;
+                    }
+                }
+            }
+
+            // if pivoting is not possible, then the matrix cannot be reduced to rref.
+            if (bestRow != -1) {
+                // Perform the swap
+                system.swapRows(pivotRow, bestRow);
+
+                // normalize the row
+                system.multiplyRow(pivotRow,
+                        (1.0 / system.entry(pivotRow, currentColumn)));
+                // to deal with floating point bs.
+                system.setEntry(pivotRow, currentColumn, 1.0);
+
+                // reduce the column to zero
+                for (int row = 1; row <= system.numberOfRows(); row++) {
+                    if (row != pivotRow) {
+                        // Save the factor
+                        double factor = system.entry(row, currentColumn);
+                        Matrix rowToManipulate = system.row(pivotRow);
+                        rowToManipulate.multiplyRow(1, -factor);
+
+                        // row = row + (-factor * pivotRow)
+                        system.addRows(row, rowToManipulate);
+
+                        // clean up floating point error in the pivot column
+                        system.setEntry(row, currentColumn, 0.0);
+                    }
+                }
+
+                pivotRow++; // increment pivotRow tracker
+            }
+
+        }
+
     }
 
     /**
@@ -92,8 +144,9 @@ public final class LinearEquationSolver {
         }
         system.appendColumn(); // append a final column where the constants would go.
         setInitialSystem(in, out, system); // Initialize system of equations.
-        rref(system numOfVariables);
+        rref(system, numOfVariables);
         system.prettyPrint(out);
+        out.println("Here is your rref matrix to read your solution from");
         in.close();
         out.close();
     }

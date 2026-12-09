@@ -169,7 +169,7 @@ public class MatrixSecondaryTest {
     public void toStringTypical() {
         Matrix testMatrix = constructorFromArgs("1", "2", "3", "NEW_ROW", "4",
                 "5", "6", "NEW_ROW", "7", "8", "9");
-        String expectedResult = "1.0, 2.0, 3.0, /4.0, 5.0, 6.0, /7.0, 8.0, 9.0";
+        String expectedResult = "1.0, 2.0, 3.0, /4.0, 5.0, 6.0, /7.0, 8.0, 9.0, /";
         String result = testMatrix.toString();
         assertEquals(expectedResult, result);
     }
@@ -338,6 +338,365 @@ public class MatrixSecondaryTest {
         assertEquals(refMatrix, testMatrix);
     }
 
-    // TODO - implement rest of tests, starting with removeLastColumn.
+    /**
+     * Tests removeLastColumn() on smallest possible input for it.
+     */
+    @Test
+    public void removeLastColumnOneByOne() {
+        Matrix testMatrix = newEmptyMatrix(1, 1);
+        Matrix refMatrix = new Matrix1L();
+        Matrix testReturn = testMatrix.removeLastColumn();
+        Matrix refReturn = newEmptyMatrix(1, 1);
+        assertEquals(refMatrix, testMatrix);
+        assertEquals(refReturn, testReturn);
+    }
 
+    /**
+     * Tests removeLastColumn on a typical 3x3 matrix.
+     */
+    @Test
+    public void removeLastColumnTypical() {
+        Matrix testMatrix = constructorFromArgs("1", "2", "3", "NEW_ROW", "4",
+                "5", "6", "NEW_ROW", "7", "8", "9");
+        Matrix refMatrix = constructorFromArgs("1", "2", "NEW_ROW", "4", "5",
+                "NEW_ROW", "7", "8");
+        Matrix testReturn = testMatrix.removeLastColumn();
+        Matrix refReturn = newEmptyMatrix(3, 1);
+        refReturn.setEntry(1, 1, 3);
+        refReturn.setEntry(2, 1, 6);
+        refReturn.setEntry(3, 1, 9);
+        assertEquals(refMatrix, testMatrix);
+        assertEquals(refReturn, testReturn);
+    }
+
+    /**
+     * Tests swapRow with a single column.
+     */
+    @Test
+    public void swapRowSwapColumnEntries() {
+        Matrix testMatrix = newEmptyMatrix(3, 1);
+        testMatrix.setEntry(1, 1, 1);
+        testMatrix.setEntry(2, 1, 2);
+        testMatrix.setEntry(3, 1, 3);
+        Matrix refMatrix = newEmptyMatrix(3, 1);
+        refMatrix.setEntry(1, 1, 2);
+        refMatrix.setEntry(2, 1, 1);
+        refMatrix.setEntry(3, 1, 3);
+        testMatrix.swapRows(1, 2);
+        assertEquals(refMatrix, testMatrix);
+    }
+
+    /**
+     * Tests if swapRow works with the inverse order.
+     */
+    @Test
+    public void swapRowSwapColumnEntriesReverseOrder() {
+        Matrix testMatrix = newEmptyMatrix(3, 1);
+        testMatrix.setEntry(1, 1, 1);
+        testMatrix.setEntry(2, 1, 2);
+        testMatrix.setEntry(3, 1, 3);
+        Matrix refMatrix = newEmptyMatrix(3, 1);
+        refMatrix.setEntry(1, 1, 2);
+        refMatrix.setEntry(2, 1, 1);
+        refMatrix.setEntry(3, 1, 3);
+        testMatrix.swapRows(2, 1);
+        assertEquals(refMatrix, testMatrix);
+    }
+
+    /**
+     * Tests a typical use case of swapRow.
+     */
+    @Test
+    public void swapRowTypical() {
+        Matrix testMatrix = constructorFromArgs("1", "2", "3", "NEW_ROW", "4",
+                "5", "6", "NEW_ROW", "7", "8", "9");
+        Matrix refMatrix = constructorFromArgs("7", "8", "9", "NEW_ROW", "4",
+                "5", "6", "NEW_ROW", "1", "2", "3");
+        testMatrix.swapRows(1, 3);
+        assertEquals(refMatrix, testMatrix);
+    }
+
+    /**
+     * Tests addRows on a typical use case.
+     */
+    @Test
+    public void addRowsTestTypical() {
+        Matrix testMatrix = constructorFromArgs("1", "2", "3", "NEW_ROW", "4",
+                "5", "6", "NEW_ROW", "7", "8", "9");
+        Matrix refMatrix = constructorFromArgs("1", "2", "3", "NEW_ROW", "5",
+                "7", "9", "NEW_ROW", "7", "8", "9");
+        testMatrix.addRows(2, 1);
+        assertEquals(refMatrix, testMatrix);
+    }
+
+    /**
+     * Tests adding in the inverse order of typical test 1.
+     */
+    @Test
+    public void addRowsTestTypical2() {
+        Matrix testMatrix = constructorFromArgs("1", "2", "3", "NEW_ROW", "4",
+                "5", "6", "NEW_ROW", "7", "8", "9");
+        Matrix refMatrix = constructorFromArgs("5", "7", "9", "NEW_ROW", "4",
+                "5", "6", "NEW_ROW", "7", "8", "9");
+        testMatrix.addRows(1, 2);
+        assertEquals(refMatrix, testMatrix);
+    }
+
+    /**
+     * Tests adding again...
+     */
+    @Test
+    public void addRowsTestTypical3() {
+        Matrix testMatrix = constructorFromArgs("1", "2", "3", "NEW_ROW", "4",
+                "5", "6", "NEW_ROW", "7", "8", "9");
+        Matrix refMatrix = constructorFromArgs("1", "2", "3", "NEW_ROW", "4",
+                "5", "6", "NEW_ROW", "11", "13", "15");
+        testMatrix.addRows(3, 2);
+        assertEquals(refMatrix, testMatrix);
+    }
+
+    /**
+     * Tests adding another external row that is all zeros.
+     */
+    @Test
+    public void addRowWithMatrixAllZeros() {
+        Matrix testMatrix = constructorFromArgs("1", "2", "3", "NEW_ROW", "4",
+                "5", "6", "NEW_ROW", "7", "8", "9");
+        Matrix toAdd = newEmptyMatrix(1, 3);
+        Matrix toCheckUnaltered = newEmptyMatrix(1, 3);
+        Matrix refMatrix = constructorFromArgs("1", "2", "3", "NEW_ROW", "4",
+                "5", "6", "NEW_ROW", "7", "8", "9");
+        testMatrix.addRows(1, toAdd);
+        assertEquals(toCheckUnaltered, toAdd);
+        assertEquals(refMatrix, testMatrix);
+    }
+
+    /**
+     * Tests adding another external row that is all zeros.
+     */
+    @Test
+    public void addRowWithMatrixAllOnes() {
+        Matrix testMatrix = constructorFromArgs("1", "2", "3", "NEW_ROW", "4",
+                "5", "6", "NEW_ROW", "7", "8", "9");
+        Matrix toAdd = newEmptyMatrix(1, 3);
+        for (int i = 1; i <= toAdd.numberOfRows(); i++) {
+            for (int j = 1; j <= toAdd.numberOfColumns(); j++) {
+                toAdd.setEntry(i, j, 1);
+            }
+        }
+        Matrix toCheckUnaltered = newEmptyMatrix(1, 3);
+        for (int i = 1; i <= toCheckUnaltered.numberOfRows(); i++) {
+            for (int j = 1; j <= toCheckUnaltered.numberOfColumns(); j++) {
+                toCheckUnaltered.setEntry(i, j, 1);
+            }
+        }
+        Matrix refMatrix = constructorFromArgs("2", "3", "4", "NEW_ROW", "4",
+                "5", "6", "NEW_ROW", "7", "8", "9");
+        testMatrix.addRows(1, toAdd);
+        assertEquals(toCheckUnaltered, toAdd);
+        assertEquals(refMatrix, testMatrix);
+    }
+
+    /**
+     * Another test for addRow.
+     */
+    @Test
+    public void addRowWithMatrixWithNegatives() {
+        Matrix testMatrix = constructorFromArgs("1", "2", "3", "NEW_ROW", "4",
+                "5", "6", "NEW_ROW", "7", "8", "9");
+        Matrix toAdd = newEmptyMatrix(1, 3);
+        for (int i = 1; i <= toAdd.numberOfRows(); i++) {
+            for (int j = 1; j <= toAdd.numberOfColumns(); j++) {
+                toAdd.setEntry(i, j, -1);
+            }
+        }
+        Matrix toCheckUnaltered = newEmptyMatrix(1, 3);
+        for (int i = 1; i <= toCheckUnaltered.numberOfRows(); i++) {
+            for (int j = 1; j <= toCheckUnaltered.numberOfColumns(); j++) {
+                toCheckUnaltered.setEntry(i, j, -1);
+            }
+        }
+        Matrix refMatrix = constructorFromArgs("0", "1", "2", "NEW_ROW", "4",
+                "5", "6", "NEW_ROW", "7", "8", "9");
+        testMatrix.addRows(1, toAdd);
+        assertEquals(toCheckUnaltered, toAdd);
+        assertEquals(refMatrix, testMatrix);
+    }
+
+    /**
+     * Tests subtractRows on a typical use case.
+     */
+    @Test
+    public void subtractRowsTest() {
+        Matrix testMatrix = constructorFromArgs("1", "2", "3", "NEW_ROW", "4",
+                "5", "6", "NEW_ROW", "7", "8", "9");
+        Matrix refMatrix = constructorFromArgs("1", "2", "3", "NEW_ROW", "4",
+                "5", "6", "NEW_ROW", "3", "3", "3");
+        testMatrix.subtractRows(3, 2);
+        assertEquals(refMatrix, testMatrix);
+    }
+
+    /**
+     * Tests multiplyRow when the factor is a double that could also be written
+     * as an integer.
+     */
+    @Test
+    public void multiplyRowNonDecimalNumber() {
+        Matrix testMatrix = constructorFromArgs("1", "2", "3", "NEW_ROW", "4",
+                "5", "6", "NEW_ROW", "7", "8", "9");
+        Matrix refMatrix = constructorFromArgs("1", "2", "3", "NEW_ROW", "8",
+                "10", "12", "NEW_ROW", "7", "8", "9");
+        testMatrix.multiplyRow(2, 2);
+        assertEquals(refMatrix, testMatrix);
+    }
+
+    /**
+     * Tests multiplyRow with a double that cannot be represented as an integer.
+     */
+    @Test
+    public void multiplyRowByDecimalNumber() {
+        Matrix testMatrix = constructorFromArgs("1", "2", "3", "NEW_ROW", "4",
+                "5", "6", "NEW_ROW", "7", "8", "9");
+        Matrix refMatrix = constructorFromArgs("1.5", "3", "4.5", "NEW_ROW",
+                "4", "5", "6", "NEW_ROW", "7", "8", "9");
+        testMatrix.multiplyRow(1, 1.5);
+        assertEquals(refMatrix, testMatrix);
+    }
+
+    /**
+     * Tests multiplying a row by zero.
+     */
+    @Test
+    public void multiplyRowByZero() {
+        Matrix testMatrix = constructorFromArgs("1", "2", "3", "NEW_ROW", "4",
+                "5", "6", "NEW_ROW", "7", "8", "9");
+        Matrix refMatrix = constructorFromArgs("0", "0", "0", "NEW_ROW", "4",
+                "5", "6", "NEW_ROW", "7", "8", "9");
+        testMatrix.multiplyRow(1, 0);
+        assertEquals(refMatrix, testMatrix);
+    }
+
+    /**
+     * Tests add on a typical use case.
+     */
+    @Test
+    public void addTestTypical() {
+        Matrix testMatrix = constructorFromArgs("1", "2", "3", "NEW_ROW", "4",
+                "5", "6", "NEW_ROW", "7", "8", "9");
+        Matrix testToAdd = constructorFromArgs("1", "2", "3", "NEW_ROW", "4",
+                "5", "6", "NEW_ROW", "7", "8", "9");
+        Matrix toCheckUnaltered = constructorFromArgs("1", "2", "3", "NEW_ROW",
+                "4", "5", "6", "NEW_ROW", "7", "8", "9");
+        Matrix refMatrix = constructorFromArgs("2", "4", "6", "NEW_ROW", "8",
+                "10", "12", "NEW_ROW", "14", "16", "18");
+        testMatrix.add(testToAdd);
+        assertEquals(refMatrix, testMatrix);
+        assertEquals(toCheckUnaltered, testToAdd);
+    }
+
+    /**
+     * Tests add when the matrix being added is all zeros.
+     */
+    @Test
+    public void addTestAllZeros() {
+        Matrix testMatrix = constructorFromArgs("1", "2", "3", "NEW_ROW", "4",
+                "5", "6", "NEW_ROW", "7", "8", "9");
+        Matrix testToAdd = newEmptyMatrix(3, 3);
+        Matrix toCheckUnaltered = newEmptyMatrix(3, 3);
+        Matrix refMatrix = constructorFromArgs("1", "2", "3", "NEW_ROW", "4",
+                "5", "6", "NEW_ROW", "7", "8", "9");
+        testMatrix.add(testToAdd);
+        assertEquals(refMatrix, testMatrix);
+        assertEquals(toCheckUnaltered, testToAdd);
+    }
+
+    /**
+     * Tests add on two 1x1 matrices.
+     */
+    @Test
+    public void addTestTwoTinyMatrices() {
+        Matrix testMatrix = newEmptyMatrix(1, 1);
+        Matrix testToAdd = constructorFromArgs("1");
+        Matrix toCheckUnaltered = constructorFromArgs("1");
+        Matrix refMatrix = constructorFromArgs("1");
+        testMatrix.add(testToAdd);
+        assertEquals(refMatrix, testMatrix);
+        assertEquals(toCheckUnaltered, testToAdd);
+    }
+
+    /**
+     * Tests squaring a 3x3 matrix.
+     */
+    @Test
+    public void multiplySquareAMatrix() {
+        Matrix testMatrix = constructorFromArgs("1", "2", "3", "NEW_ROW", "4",
+                "5", "6", "NEW_ROW", "7", "8", "9");
+        Matrix testToMultiply = constructorFromArgs("1", "2", "3", "NEW_ROW",
+                "4", "5", "6", "NEW_ROW", "7", "8", "9");
+        Matrix toCheckUnaltered = constructorFromArgs("1", "2", "3", "NEW_ROW",
+                "4", "5", "6", "NEW_ROW", "7", "8", "9");
+        Matrix refReturn = constructorFromArgs("30", "36", "42", "NEW_ROW",
+                "66", "81", "96", "NEW_ROW", "102", "126", "150");
+        Matrix testReturn = testMatrix.multiply(testToMultiply);
+        assertEquals(refReturn, testReturn);
+        assertEquals(toCheckUnaltered, testMatrix);
+        assertEquals(toCheckUnaltered, testToMultiply);
+    }
+
+    /**
+     * Tests multiplying by an identity matrix.
+     */
+    @Test
+    public void multiplyByIdentity() {
+        Matrix testMatrix = constructorFromArgs("1", "2", "3", "NEW_ROW", "4",
+                "5", "6", "NEW_ROW", "7", "8", "9");
+        Matrix testToMultiply = newEmptyMatrix(3, 3);
+        for (int k = 1; k <= 3; k++) {
+            testToMultiply.setEntry(k, k, 1.0);
+        }
+        Matrix toCheckUnaltered = newEmptyMatrix(3, 3);
+        for (int k = 1; k <= 3; k++) {
+            toCheckUnaltered.setEntry(k, k, 1.0);
+        }
+        Matrix refMatrix = constructorFromArgs("1", "2", "3", "NEW_ROW", "4",
+                "5", "6", "NEW_ROW", "7", "8", "9");
+        Matrix testReturn = testMatrix.multiply(testToMultiply);
+        Matrix refReturn = constructorFromArgs("1", "2", "3", "NEW_ROW", "4",
+                "5", "6", "NEW_ROW", "7", "8", "9");
+        assertEquals(refMatrix, testMatrix);
+        assertEquals(refReturn, testReturn);
+        assertEquals(toCheckUnaltered, testToMultiply);
+    }
+
+    /**
+     * Tests multiplying two matrices of different dimensions.
+     */
+    @Test
+    public void multiplyDifferentDimensions() {
+        Matrix testMatrix = newEmptyMatrix(1, 3);
+        for (int k = 1; k <= 3; k++) {
+            testMatrix.setEntry(1, k, k);
+        }
+        Matrix refMatrix = newEmptyMatrix(1, 3);
+        for (int i = 1; i <= refMatrix.numberOfRows(); i++) {
+            for (int j = 1; j <= refMatrix.numberOfColumns(); j++) {
+                refMatrix.setEntry(i, j, testMatrix.entry(i, j));
+            }
+        }
+        Matrix testToMultiply = newEmptyMatrix(3, 1);
+        for (int k = 1; k <= 3; k++) {
+            testToMultiply.setEntry(k, 1, k);
+        }
+
+        Matrix toCheckUnaltered = newEmptyMatrix(3, 1);
+        for (int k = 1; k <= 3; k++) {
+            toCheckUnaltered.setEntry(k, 1, k);
+        }
+
+        Matrix refReturn = constructorFromArgs("14");
+        Matrix testReturn = testMatrix.multiply(testToMultiply);
+        assertEquals(refMatrix, testMatrix);
+        assertEquals(refReturn, testReturn);
+        assertEquals(toCheckUnaltered, testToMultiply);
+    }
 }

@@ -129,6 +129,18 @@ public interface Matrix extends MatrixKernel {
     void addRows(int rowToAddTo, int rowToAdd);
 
     /**
+     * Adds a row to another that is not within the matrix.
+     *
+     * @param rowToAddTo
+     *            row being added to
+     * @param row
+     *            row being added
+     * @requires row is of size 1 x this.numberOfColumns
+     * @ensures row is added to the row specified by rowToAddTo.
+     */
+    void addRows(int rowToAddTo, Matrix row);
+
+    /**
      *
      * Subtracts one row (rowToSubtract) from another (rowToSubtractFrom).
      *

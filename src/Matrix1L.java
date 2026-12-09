@@ -140,10 +140,11 @@ public class Matrix1L extends MatrixSecondary {
         result.numberOfColumns = 1;
         while (result.numberOfRows < this.numberOfRows) {
             result.matrix.add(0, new Sequence1L<Double>());
-            result.numberOfRows += 1;
+            result.numberOfRows++;
         }
-        for (int i = 0; i < this.numberOfRows; i++) {
-            result.matrix.entry(i).add(0, this.matrix.entry(i).entry(j));
+        for (int i = 1; i <= this.numberOfRows; i++) {
+            result.matrix.entry(i - 1).add(0,
+                    this.matrix.entry(i - 1).entry(j - 1));
         }
         return result;
     }
@@ -185,11 +186,13 @@ public class Matrix1L extends MatrixSecondary {
     @Override
     public Matrix removeRow(int i) {
         Matrix1L result = new Matrix1L();
+        result.numberOfRows = 1;
+        result.numberOfColumns = this.numberOfColumns;
         Sequence<Double> removedRow = this.matrix.remove(i - 1);
         result.matrix.add(0, removedRow);
         this.numberOfRows--;
-        if (this.numberOfColumns == 1) {
-            this.numberOfColumns--;
+        if (this.numberOfRows == 0) {
+            this.numberOfColumns = 0;
         }
         return result;
     }
@@ -233,8 +236,13 @@ public class Matrix1L extends MatrixSecondary {
             result.numberOfRows++;
         }
         result.numberOfColumns = 1;
-        for (int i = 0; i < this.numberOfRows; i++) {
-            result.matrix.entry(i).add(0, this.matrix.entry(i).remove(j - 1));
+        for (int i = 1; i <= this.numberOfRows; i++) {
+            result.matrix.entry(i - 1).add(0,
+                    this.matrix.entry(i - 1).remove(j - 1));
+        }
+        this.numberOfColumns--;
+        if (this.numberOfColumns == 0) {
+            this.numberOfRows = 0;
         }
         return result;
     }

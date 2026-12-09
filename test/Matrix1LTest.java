@@ -198,11 +198,10 @@ public class Matrix1LTest {
                 "5", "6", "NEW_ROW", "7", "8", "9");
         Matrix refMatrix = constructorFromArgs("1", "2", "3", "NEW_ROW", "4",
                 "5", "6", "NEW_ROW", "7", "8", "9");
-        Matrix refReturn = newEmptyMatrix(refMatrix.numberOfRows(),
-                refMatrix.numberOfColumns());
+        Matrix refReturn = newEmptyMatrix(refMatrix.numberOfRows(), 1);
         refReturn.setEntry(1, 1, 1.0);
-        refReturn.setEntry(1, 2, 4.0);
-        refReturn.setEntry(1, 3, 7.0);
+        refReturn.setEntry(2, 1, 4.0);
+        refReturn.setEntry(3, 1, 7.0);
         Matrix testReturn = testMatrix.column(1);
         assertEquals(refReturn, testReturn);
         assertEquals(refMatrix, testMatrix);
@@ -218,11 +217,10 @@ public class Matrix1LTest {
                 "5", "6", "NEW_ROW", "7", "8", "9");
         Matrix refMatrix = constructorFromArgs("1", "2", "3", "NEW_ROW", "4",
                 "5", "6", "NEW_ROW", "7", "8", "9");
-        Matrix refReturn = newEmptyMatrix(refMatrix.numberOfRows(),
-                refMatrix.numberOfColumns());
+        Matrix refReturn = newEmptyMatrix(refMatrix.numberOfRows(), 1);
         refReturn.setEntry(1, 1, 2.0);
-        refReturn.setEntry(1, 2, 5.0);
-        refReturn.setEntry(1, 3, 8.0);
+        refReturn.setEntry(2, 1, 5.0);
+        refReturn.setEntry(3, 1, 8.0);
         Matrix testReturn = testMatrix.column(2);
         assertEquals(refReturn, testReturn);
         assertEquals(refMatrix, testMatrix);
@@ -238,11 +236,10 @@ public class Matrix1LTest {
                 "5", "6", "NEW_ROW", "7", "8", "9");
         Matrix refMatrix = constructorFromArgs("1", "2", "3", "NEW_ROW", "4",
                 "5", "6", "NEW_ROW", "7", "8", "9");
-        Matrix refReturn = newEmptyMatrix(refMatrix.numberOfRows(),
-                refMatrix.numberOfColumns());
+        Matrix refReturn = newEmptyMatrix(refMatrix.numberOfRows(), 1);
         refReturn.setEntry(1, 1, 3.0);
-        refReturn.setEntry(1, 2, 6.0);
-        refReturn.setEntry(1, 3, 9.0);
+        refReturn.setEntry(2, 1, 6.0);
+        refReturn.setEntry(3, 1, 9.0);
         Matrix testReturn = testMatrix.column(3);
         assertEquals(refReturn, testReturn);
         assertEquals(refMatrix, testMatrix);
